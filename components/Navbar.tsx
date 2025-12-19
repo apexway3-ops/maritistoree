@@ -22,22 +22,24 @@ const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-black border-b border-red-brand/40 shadow-xl">
+    <nav className="sticky top-0 z-[100] bg-black/90 backdrop-blur-md border-b border-red-brand/40 shadow-xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-24">
+        <div className="flex justify-between items-center h-20 md:h-24">
+          {/* Logo */}
           <div className="flex-shrink-0 flex flex-col items-center">
-            <Link to="/" className="font-serif text-3xl tracking-[0.1em] text-red-brand font-black">
+            <Link to="/" className="font-serif text-2xl md:text-3xl tracking-[0.1em] text-red-brand font-black hover:opacity-80 transition-opacity">
               MARATI
             </Link>
-            <span className="text-[10px] tracking-[0.5em] text-white/90 -mt-1 uppercase font-bold">Store</span>
+            <span className="text-[8px] md:text-[10px] tracking-[0.5em] text-white/90 -mt-1 uppercase font-bold">Store</span>
           </div>
           
+          {/* Desktop Links (Hidden on Mobile) */}
           <div className="hidden md:flex space-x-8 items-center">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`text-sm tracking-widest transition-all duration-300 uppercase font-bold ${
+                className={`text-xs tracking-widest transition-all duration-300 uppercase font-bold ${
                   location.pathname === link.path ? 'text-red-brand underline underline-offset-8 decoration-2' : 'text-white hover:text-red-brand'
                 }`}
               >
@@ -47,9 +49,10 @@ const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
           </div>
 
           <div className="flex items-center">
+            {/* Language Toggle */}
             <button
               onClick={() => setLang(lang === 'TH' ? 'EN' : 'TH')}
-              className="text-sm font-black tracking-widest text-white hover:bg-red-brand border-2 border-red-brand px-4 py-2 rounded transition-all"
+              className="text-[10px] md:text-sm font-black tracking-widest text-white hover:bg-red-brand border-2 border-red-brand px-3 py-1 md:px-4 md:py-2 rounded transition-all active:scale-95"
             >
               {lang === 'TH' ? 'EN' : 'TH'}
             </button>
